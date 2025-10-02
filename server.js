@@ -8,7 +8,12 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(cors());
+// app.use(cors()); - removed
+
+const FRONTEND_URL = 'https://react-deployment-2.onrender.com'; // <-- use your actual frontend Render URL
+app.use(cors({
+  origin: FRONTEND_URL
+}));
 app.use(express.json());
 
 // MongoDB Connection
